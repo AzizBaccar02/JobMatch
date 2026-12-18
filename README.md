@@ -1,0 +1,17 @@
+JobMatch
+
+JobMatch is a mobile application that connects clients with service providers. A client posts a job, providers browse the offers, and the application recommends the most relevant offers to each provider. I built it during my final-year internship at InTech Solutions, from January to May 2026, as part of an Agile Scrum team, using Git for collaboration.
+
+What the application does. Clients create offers with a category, photos, a location and a budget. Providers browse the offers and react to them, and a reaction can include a message and a proposed price, with a status of pending, accepted or rejected. Clients and providers talk to each other in real time, users receive notifications, and there are subscription plans paid through Stripe.
+
+What I worked on. My tasks were the job posting feature, profile management, real-time messaging and location services. I also contributed to the AI recommendation system, which is the most data-oriented part of the project and is described below.
+
+The data side of the project. The PostgreSQL database holds users and profiles, offers and categories, locations, reactions, chats and messages, notifications, and subscription plans. Because everything is stored in a relational model, the same tables can be used for reporting, for example to count offers per category and city, to measure how many reactions are accepted, or to follow subscriptions over time. I have not built those reports yet, but the data model was designed to allow them.
+
+How the recommendation system works. For each provider, the backend first filters and pre-ranks the offers by location and by keyword overlap with the provider's skills. It then runs a text embedding model (paraphrase-multilingual-MiniLM-L12-v2, from the sentence-transformers library) on the best 12 candidates only, to keep the response fast. The semantic similarity between the provider's skills and the offer is computed with cosine similarity, and it is combined with the keyword score using equal weights, with a protection so that a strong direct skill match cannot be erased by a weak embedding score. The final score is this skills score plus small boosts for location, budget and client rating, capped at 100. Offers are labeled "Excellent match" from 80, "Strong match" from 65 and "Good match" from 45, and offers below 45 are not recommended, with a few exceptions for same-city or strong keyword matches. The API returns the separate scores and the reasons, so a recommendation can be explained and not only ranked. The code is in Backend/ai_recommendations/services.
+
+What is not done yet. I did not evaluate the quality of the recommendations with real user data. A good next step would be to use the accepted and rejected reactions as labels and to measure how often the top recommended offers are the ones providers actually accept.
+
+Technology. The mobile application is written in Flutter. The backend uses Django REST Framework with JWT authentication, Django Channels with Redis for the chat, and PostgreSQL for the data. Payments use Stripe.
+
+How to run it. For the backend, go into the Backend folder, install the packages with pip install -r requirements.txt, set your PostgreSQL credentials in the Django settings file, set the three environment variables STRIPE_SECRET_KEY, STRIPE_PUBLISHABLE_KEY and STRIPE_WEBHOOK_SECRET, then run python manage.py migrate and python manage.py runserver. For the application, go into the Frontend folder, run flutter pub get, then flutter run.
