@@ -1,6 +1,6 @@
 JobMatch
 
-JobMatch is a mobile application that connects clients with service providers. A client posts a job, providers browse the offers, and the application recommends the most relevant offers to each provider. I built it during my final-year internship at InTech Solutions, from January to May 2026, as part of an Agile Scrum team, using Git for collaboration.
+JobMatch is a mobile application that connects clients with service providers. A client posts a job, providers browse the offers, and the application recommends the most relevant offers to each provider. I built it during my final-year internship at InTech Solutions, from February to May 2026, as part of an Agile Scrum team, using Git for collaboration.
 
 What the application does. Clients create offers with a category, photos, a location and a budget. Providers browse the offers and react to them, and a reaction can include a message and a proposed price, with a status of pending, accepted or rejected. Clients and providers talk to each other in real time, users receive notifications, and there are subscription plans paid through Stripe.
 
